@@ -29,7 +29,7 @@ from io import StringIO
 from typing import IO, TYPE_CHECKING, TextIO
 
 if TYPE_CHECKING:
-    from collections.abc import Iterator
+    from collections.abc import Generator
     from types import TracebackType
 
 
@@ -71,7 +71,7 @@ class Capture(enum.Enum):
         return cls(value)
 
     @contextmanager
-    def here(self, stdin: str | None = None) -> Iterator[CaptureManager]:
+    def here(self, stdin: str | None = None) -> Generator[CaptureManager]:
         """Context manager to capture standard output/error.
 
         Parameters:
@@ -165,7 +165,7 @@ class CaptureManager:
         if self._capture in {Capture.BOTH, Capture.STDOUT}:
             os.dup2(fdw, self._stdout_fd)
         elif self._capture is Capture.STDERR:
-            os.dup2(self._devnull.fileno(), self._stdout_fd)  # ty:ignore[unresolved-attribute]
+            os.dup2(self._devnull.fileno(), self._stdout_fd)  # ty:ignore[missing-union-attribute]
 
         # Redirect stderr to temporary file or devnull.
         self._stderr_fd = sys.stderr.fileno()
@@ -173,7 +173,7 @@ class CaptureManager:
         if self._capture in {Capture.BOTH, Capture.STDERR}:
             os.dup2(fdw, self._stderr_fd)
         elif self._capture is Capture.STDOUT:
-            os.dup2(self._devnull.fileno(), self._stderr_fd)  # ty:ignore[unresolved-attribute]
+            os.dup2(self._devnull.fileno(), self._stderr_fd)  # ty:ignore[missing-union-attribute]
 
         return self
 

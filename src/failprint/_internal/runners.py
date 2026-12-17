@@ -251,7 +251,7 @@ def run_function_get_code(
         return 1
     except Exception as error:  # noqa: BLE001
         if (duty_failure := _get_duty_failure_exception()) and isinstance(error, duty_failure):
-            return error.code  # ty: ignore[unresolved-attribute]
+            return error.code  # ty: ignore[missing-attribute]
         sys.stderr.write(traceback.format_exc() + "\n")
         return 1
 
